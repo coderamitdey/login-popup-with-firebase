@@ -1,4 +1,4 @@
-import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+import { GoogleAuthProvider, signInWithPopup, signOut } from "firebase/auth";
 import React, { useState } from "react";
 import { auth } from "../firebase/firebase.init";
 
@@ -6,6 +6,7 @@ const googleProvider = new GoogleAuthProvider();
 
 const Home = () => {
   const [user, setUser] = useState(null);
+
   const handleGoogleSignIn = () => {
     signInWithPopup(auth, googleProvider)
       .then((result) => {
@@ -17,10 +18,26 @@ const Home = () => {
       });
   };
 
+  const handleSignOut = () => {
+    signOut(auth)
+      .then(() => {
+        console.log("Sign out done");
+        setUser(null);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+
   return (
     <div>
       <h2>This is home</h2>
-      <button onClick={handleGoogleSignIn}>Sign in with Google</button>
+
+      {user ? (
+        <button onClick={handleSignOut}>Sign Out</button>
+      ) : (
+        <button onClick={handleGoogleSignIn}>Sign in with Google</button>
+      )}
 
       {user && (
         <div>
